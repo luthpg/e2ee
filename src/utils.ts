@@ -7,7 +7,16 @@ export function bufferToText(buffer: ArrayBuffer): string {
 }
 
 export function bufferToBase64(buffer: ArrayBuffer): string {
-  return btoa(String.fromCharCode(...new Uint8Array(buffer)));
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  const chunkSize = 0xffff; // 65535 (String.fromCharCodeに安全に渡せる最大サイズ)
+
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    const chunk = bytes.subarray(i, i + chunkSize);
+    binary += String.fromCharCode(...chunk);
+  }
+
+  return btoa(binary);
 }
 
 export function base64ToBuffer(base64: string): ArrayBuffer {
