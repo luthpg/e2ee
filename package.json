@@ -1,0 +1,40 @@
+{
+  "name": "@ciderjs/e2ee",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "E2EE library for WebApp",
+  "author": "@ciderjs/luth",
+  "license": "MIT",
+  "homepage": "https://github.com/luthpg/e2ee#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luthpg/e2ee.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luthpg/e2ee/issues"
+  },
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "release": "bumpp",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "@typescript/native-preview": "7.0.0-dev.20260509.2",
+    "bumpp": "^11.1.0",
+    "tsdown": "^0.22.0",
+    "typescript": "^6.0.3",
+    "unrun": "^0.3.0",
+    "vitest": "^4.1.5"
+  }
+}
